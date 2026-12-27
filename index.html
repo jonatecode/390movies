@@ -57,8 +57,6 @@ footer{padding:12vh 6vw 8vh;display:grid;grid-template-columns:repeat(12,1fr)}
 footer p{grid-column:3/11;font-family:var(--serif);font-style:italic;font-size:clamp(1.6rem,4vw,3.2rem);line-height:1.1}
 footer p b{color:var(--ember);font-weight:500}
 footer span{grid-column:1/13;margin-top:2.5rem;font-size:.85rem;letter-spacing:.25em;text-transform:uppercase;color:var(--mute)}
-footer .legal{grid-column:1/13;max-width:46rem;margin-top:1.2rem;font-size:.9rem;line-height:1.5;letter-spacing:.04em;color:var(--mute)}
-footer .legal a{color:inherit;text-decoration:underline}footer .legal a:hover{color:var(--ember)}
 @media(max-width:700px){.stamp{display:none}.kick,.note,.stats{grid-column:1/13}.mag:nth-of-type(even) header{margin-left:0}.t.big{grid-column:span 2}.bar input{margin-left:0;width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 .t{cursor:pointer}.t:focus-visible{outline:3px solid var(--ember);outline-offset:4px}
@@ -93,6 +91,7 @@ footer .legal a{color:inherit;text-decoration:underline}footer .legal a:hover{co
 .tk{display:flex;gap:1px;align-items:flex-end;height:3rem;margin:1rem 0}.tk i{flex:1;min-width:0;height:30%;background:#3a342a}.tk i.on{height:60%;background:#6b6253}.tk i.me{height:100%;background:var(--ember)}
 .fn{font-size:.85rem;letter-spacing:.14em;color:var(--mute)}
 @media(max-width:1000px){.tk{gap:0}}@media(max-width:700px){.bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:1.1rem}.bar::-webkit-scrollbar{display:none}.bar button,.bar input{flex:none;white-space:nowrap}.bar input{width:8rem;margin-left:0}}
+footer .legal{grid-column:1/13;max-width:46rem;margin-top:1.2rem;font-size:.9rem;line-height:1.5;letter-spacing:.04em;color:var(--mute)}footer .legal a{color:inherit;text-decoration:underline}footer .legal a:hover{color:var(--ember)}
 </style></head><body>
 <!--
   HOW TO ADD, REMOVE OR SWAP A DISC (search this file for 'EDIT HERE'):
@@ -136,6 +135,7 @@ footer .legal a{color:inherit;text-decoration:underline}footer .legal a:hover{co
 // The "Discs loaded", "Titles" and "Slots free" counts update by themselves.
 // =====================================================================
 const D=[
+// ---- Slots 1-50: Family ----
 ["Back to the Future I",1,1,"PG","F"],
 ["Back to the Future II",2,2,"PG","F"],
 ["Back to the Future III",3,3,"PG","F"],
@@ -147,36 +147,38 @@ const D=[
 ["High School Musical 3 - Senior Year",10,10,"G","F"],
 ["La La Land",11,11,"","F"],
 ["Million Dollar Arm",12,12,"","F"],
-["My Big Fat Greek Wedding",13,13,"PG","F"],
+["My Big Fat Greek Wedding",13,13,"","F"],
 ["Now You See Me",14,14,"","F"],
 ["Now You See Me 2",15,15,"","F"],
 ["The Blind Side",16,16,"","F"],
 ["The Karate Kid",17,17,"","F"],
-["The Princess Bride",18,18,"PG","F"],
-["The Pursuit of Happyness",19,19,"PG-13","F"],
-["Rodgers & Hammerstein's The Sound of Music",20,20,"G","F"],
-["The Wizard of Oz",21,21,"G","F"],
-["Die Another Day",51,52,"PG-13","A"],
-["The Bourne Identity",53,53,"R","A"],
-["Kill Bill: Vol. 1",54,54,"R","A"],
+["The Princess Bride",18,18,"","F"],
+["The Pursuit of Happyness",19,19,"","F"],
+["The Sound of Music",20,20,"","F"],
+["The Wizard of Oz",21,21,"","F"],
+// ---- Slots 51-100: Action ----
+["007 - Die Another Day",51,52,"","A"],
+["The Bourne Identity",53,53,"","A"],
+["Kill Bill",54,54,"","A"],
 ["Indiana Jones and the Last Crusade",55,55,"PG-13","A"],
 ["Indiana Jones and the Raiders of the Lost Ark",56,56,"PG","A"],
 ["Indiana Jones and the Temple of Doom",57,57,"PG","A"],
 ["Indiana Jones and the Crystal Skull",58,58,"","A"],
 ["Indiana Jones Bonus Material",59,59,"NR","A"],
 ["Independence Day",60,60,"PG-13","A"],
-["Iron Man",61,61,"PG-13","A"],
+["Iron Man",61,61,"","A"],
 ["The Matrix Reloaded",62,62,"R","A"],
 ["The Matrix Revolutions",63,63,"R","A"],
-["Men In Black",64,64,"PG-13","A"],
-["Men In Black II",65,65,"PG-13","A"],
+["Men in Black",64,64,"PG-13","A"],
+["Men in Black II",65,65,"PG-13","A"],
 ["Ocean's 11, Ocean's Eleven",66,66,"PG-13","A"],
 ["Ocean's Twelve, Ocean's Thirteen",67,67,"PG-13","A"],
 ["Saving Private Ryan",68,69,"R","A"],
 ["Superman I, Superman II",70,70,"PG","A"],
 ["Superman III, Superman IV",71,71,"PG","A"],
-["The Incredible Hulk Returns",72,72,"NR","A"],
-["The Trial of the Incredible Hulk",73,73,"NR","A"],
+["The Incredible Hulk Returns",72,72,"","A"],
+["The Trial of the Incredible Hulk",73,73,"","A"],
+// ---- Slots 101-200: Disney animation ----
 ["101 Dalmatians",101,101,"G","N"],
 ["101 Dalmatians II",102,102,"G","N"],
 ["Aladdin",103,104,"G","N"],
@@ -184,7 +186,7 @@ const D=[
 ["Aristocats",106,106,"G","N"],
 ["Bambi",107,108,"G","N"],
 ["Beauty and the Beast",109,110,"G","N"],
-["Bolt",111,111,"G","N"],
+["Bolt",111,111,"","N"],
 ["Brother Bear",112,113,"G","N"],
 ["Chicken Little",114,114,"G","N"],
 ["Cinderella",115,116,"G","N"],
@@ -216,35 +218,37 @@ const D=[
 ["The Jungle Book 2",148,148,"G","N"],
 ["The Little Mermaid",149,149,"G","N"],
 ["The Little Mermaid II",150,150,"G","N"],
-["Tinker Bell",151,151,"G","N"],
-["Treasure Planet",152,152,"PG","N"],
-["Winnie The Pooh's - The Tigger Movie",153,153,"G","N"],
+["Tinker Bell",151,151,"","N"],
+["Treasure Planet",152,152,"","N"],
+["Winnie The Pooh's - The Tigger Movie",153,153,"","N"],
+// ---- Slots 201-300: Charlie Brown, Shrek, Lego & more ----
 ["A Boy Named Charlie Brown",201,201,"NR","N"],
 ["A Charlie Brown Christmas",202,202,"NR","N"],
 ["A Charlie Brown Thanksgiving",203,203,"NR","N"],
 ["A Charlie Brown Valentine",204,204,"NR","N"],
 ["Be My Valentine, Charlie Brown",205,205,"NR","N"],
 ["I Want A Dog For Christmas, Charlie Brown",206,206,"NR","N"],
-["It's The Easter Beagle, Charlie Brown",207,207,"NR","N"],
-["It's The Great Pumpkin, Charlie Brown",208,208,"NR","N"],
+["It's the Easter Beagle, Charlie Brown",207,207,"NR","N"],
+["It's the Great Pumpkin, Charlie Brown",208,208,"NR","N"],
 ["Lucy Must Be Traded, Charlie Brown",209,209,"NR","N"],
 ["This is America Charlie Brown",210,211,"NR","N"],
 ["You’re A Good Sport, Charlie Brown",212,212,"NR","N"],
-["Despicable Me",215,215,"G","N"],
-["Fantastic Mr. Fox",216,216,"G","N"],
-["Kung Fu Panda",217,217,"G","N"],
-["Space Jam",218,219,"PG","N"],
+["Despicable Me",215,215,"","N"],
+["Fantastic Mr. Fox",216,216,"","N"],
+["Kung Fu Panda",217,217,"","N"],
+["Space Jam",218,219,"","N"],
 ["The Lego Movie",220,221,"","N"],
-["The Polar Express",222,223,"G","N"],
-["Tom & Jerry",224,225,"NR","N"],
-["Wallace & Gromit - The Curse of the Were-Rabbit",226,226,"G","N"],
-["Shrek",230,230,"PG","N"],
-["Shrek 2",231,231,"PG","N"],
-["Shrek 3-D",232,232,"NR","N"],
-["Shrek 3",233,233,"PG","N"],
-["Shrek Bonus Disc",234,234,"NR","N"],
-["IZ The Man Behind the Music",275,275,"G","M"],
-["The Brothers Cazimero 25th Annual May Day Concert 2002",276,276,"G","M"],
+["The Polar Express",222,223,"","N"],
+["Tom & Jerry",224,225,"","N"],
+["Wallace & Gromit - The Curse of the Were-Rabbit",226,226,"","N"],
+["Shrek",230,230,"","N"],
+["Shrek 2",231,231,"","N"],
+["Shrek 3-D",232,232,"","N"],
+["Shrek 3",233,233,"","N"],
+["Shrek Bonus Disc",234,234,"","N"],
+["IZ The Man Behind the Music",275,275,"","M"],
+["The Brothers Cazimero 25th Annual Concert 2002",276,276,"","M"],
+// ---- Slots 301-350: Pixar ----
 ["Brave",301,301,"","N"],
 ["A Bug's Life",302,303,"G","N"],
 ["Buzz Lightyear of Star Command",304,304,"NR","N"],
@@ -261,16 +265,17 @@ const D=[
 ["Pixar Short Films Collections Vol. 1",317,317,"NR","N"],
 ["Ratatouille",318,318,"G","N"],
 ["The Incredibles",319,320,"PG","N"],
-["The Incredibles II",321,321,"","N"],
+["Incredibles 2",321,321,"","N"],
 ["Toy Story",322,322,"G","N"],
 ["Toy Story 2",323,323,"G","N"],
 ["Toy Story 3",324,324,"G","N"],
 ["Toy Story Supplemental Features",325,325,"NR","N"],
 ["Up",326,326,"G","N"],
 ["WALL-E",327,327,"G","N"],
+// ---- Slots 351-400: Star Wars ----
 ["Star Wars - The Phantom Menace",351,352,"PG","S"],
 ["Star Wars - Attack of the Clones",353,354,"PG","S"],
-["Star Wars - The Clone Wars",355,355,"PG","S"],
+["Star Wars - The Clone Wars Movie",355,355,"PG","S"],
 ["Star Wars - Revenge of the Sith",356,357,"PG","S"],
 ["Star Wars Story - Solo",358,358,"","S"],
 ["Star Wars Story - Rogue One",359,359,"PG","S"],
@@ -287,17 +292,17 @@ const D=[
 // also add its colour in the CSS (look for '.K,.pK{') and a search hint below.
 const G={A:'Action',N:'Animation',F:'Family',M:'Musicals',S:'Sci-Fi',T:'Star Trek TV',K:'Soundtracks'};
 // SECTION HEADINGS: only edit if you change how the 400 slots are grouped.
-// Format: ['big number','heading']. Tiles go into a section by slot number.
-const MAG=[['001','Family & Action'],['101','Animation'],['201','Charlie Brown, Animation & Musicals'],['301','Pixar, Animation & Star Wars']];
+// Format: [firstSlot, lastSlot, 'heading']. Tiles go into a section by slot number.
+const MAG=[[1,50,'Family'],[51,100,'Action'],[101,200,'Disney animation'],[201,300,'Charlie Brown,Shrek,Lego & more'],[301,350,'Pixar'],[351,400,'Star Wars']];
 const h=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
 const $=id=>document.getElementById(id);
 const st={g:'all',q:''};
 const main=$('main');
-MAG.forEach((m,i)=>{
- const items=D.filter(d=>Math.floor((d[1]-1)/100)===i);
+MAG.forEach(m=>{
+ const cap=m[1]-m[0]+1,items=D.filter(d=>d[1]>=m[0]&&d[1]<=m[1]);
  const used=items.reduce((a,d)=>a+d[2]-d[1]+1,0);
  const sec=document.createElement('section');sec.className='mag';
- sec.innerHTML=`<header><span class="num">${m[0]}</span><h2>${m[1]}<small>Slots ${i*100+1}–${i*100+100}</small></h2></header><div class="grid"></div><p class="empty">${100-used} slots empty, room for more</p>`;
+ sec.innerHTML=`<header><span class="num">${String(m[0]).padStart(3,'0')}</span><h2>${m[2]}<small>Slots ${m[0]}–${m[1]}</small></h2></header><div class="grid"></div>${cap>used?`<p class="empty">${cap-used} slots empty, room for more</p>`:''}`;
  const grid=sec.querySelector('.grid');
  items.forEach(d=>{
   const [t,a,b,r,g]=d,x=h(t),parts=t.split(' - ');
@@ -327,7 +332,7 @@ function apply(){
  bar.querySelectorAll('button[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===st.g));
  document.querySelectorAll('.mag').forEach(s=>{
   let n=0;s.querySelectorAll('.t').forEach(t=>{const ok=(st.g==='all'||t.dataset.g===st.g)&&t.dataset.s.includes(st.q);t.hidden=!ok;if(ok)n++});
-  s.hidden=!n;s.querySelector('.empty').hidden=st.g!=='all'||st.q;
+  s.hidden=!n;const em=s.querySelector('.empty');if(em)em.hidden=st.g!=='all'||!!st.q;
  });
 }
 let tm;
@@ -357,18 +362,27 @@ $('s3').textContent=400-$('s1').textContent;
 // Discs with no line here use the live Wikipedia lookup automatically.
 // =====================================================================
 const S={
+// ---- Slots 1-50 ----
 1:[1985,"Robert Zemeckis",116,"Teenager Marty McFly is sent back to 1955 in a time-travelling DeLorean, and must get his parents together."],
 2:[1989,"Robert Zemeckis",108,"Marty and Doc Brown travel to 2015, and then back to 1955 to fix a damaged timeline."],
 3:[1990,"Robert Zemeckis",118,"Marty travels to the Old West of 1885 to rescue Doc Brown."],
 4:[0,"",0,"Behind-the-scenes extras from the Back to the Future trilogy."],
+5:[1988,"Tim Burton",92,"A recently deceased couple hire a pushy bio-exorcist to scare the new owners out of their home."],
+6:[1982,"Steven Spielberg",115,"A lonely boy befriends a stranded alien and helps him find a way home."],
 7:[2006,"Kenny Ortega",98,"Two teens from rival cliques win the leads in the school musical."],
 8:[2007,"Kenny Ortega",104,"Over the summer, the Wildcats take jobs at a country club and Troy gets pulled into a talent show."],
 10:[2008,"Kenny Ortega",112,"The Wildcats prepare for their senior year, graduation, and their final musical."],
+11:[2016,"Damien Chazelle",128,"A jazz pianist and an aspiring actress fall in love while chasing their dreams in Los Angeles."],
+12:[2014,"Craig Gillespie",124,"A struggling sports agent travels to India to find baseball pitchers through a talent contest."],
 13:[2002,"Joel Zwick",95,"A Greek-American woman falls for a non-Greek man, and the families have to come together."],
+14:[2013,"Louis Leterrier",115,"Four street magicians pull off daring heists during their shows, with the FBI on their trail."],
+15:[2016,"Jon M. Chu",129,"The Four Horsemen return and are forced by a tech magnate into another impossible heist."],
+16:[2009,"John Lee Hancock",129,"A well-off Tennessee family takes in a homeless teenager who grows into a football star."],
 18:[1987,"Rob Reiner",98,"A grandfather reads his grandson a story of true love, swordfights and giants."],
 19:[2006,"Gabriele Muccino",117,"Down-and-out salesman Chris Gardner takes an unpaid stockbroker internship and fights to keep his son."],
-20:[1965,"Robert Wise",174,"A free-spirited nun becomes governess to seven children of a naval captain in Austria, on the eve of World War II."],
+20:[1965,"Richard Rodgers, Oscar Hammerstein II",0,"The songs of the musical, including My Favorite Things and Do-Re-Mi."],
 21:[1939,"Victor Fleming",102,"A Kansas girl is carried to the land of Oz and follows the yellow brick road to find a way home."],
+// ---- Slots 51-100 ----
 51:[2002,"Lee Tamahori",133,"Freed from a North Korean prison, James Bond hunts the traitor who betrayed him and uncovers a diamond-fuelled plot with a satellite weapon."],
 53:[2002,"Doug Liman",119,"An amnesiac fished out of the sea discovers he is a trained assassin, and flees across Europe with a stranger while his own agency hunts him."],
 54:[2003,"Quentin Tarantino",111,"A former assassin wakes from a coma and sets out on a path of revenge against the people who betrayed her."],
@@ -390,13 +404,14 @@ const S={
 71:[1983,"Richard Lester, Sidney J. Furie",0,"The third and fourth Superman films, with Superman up against a computer genius and Lex Luthor's nuclear plot."],
 72:[1988,"Nicholas Corea",100,"David Banner, still wandering and hiding the Hulk, crosses paths with the god Thor in this TV-movie reunion of the 1970s series."],
 73:[1989,"Bill Bixby",96,"David Banner is put on trial, and blind lawyer Matt Murdock, secretly Daredevil, steps in to defend him while the Kingpin schemes in the background."],
+// ---- Slots 101-200 ----
 101:[1961,"Clyde Geronimi, Hamilton Luske, Wolfgang Reitherman",79,"Dalmatians Pongo and Perdita chase down their stolen puppies and dozens more, saving them from Cruella de Vil's plan to make a fur coat."],
 102:[2003,"Jim Kammerud, Brian Smith",74,"Patch, a puppy who feels lost in a big litter, sets out to meet his TV hero Thunderbolt and runs into Cruella again."],
-103:[1992,"Ron Clements, John Musker",90,"A street thief finds a magic lamp, and with the help of a wisecracking genie tries to win Princess Jasmine and outwit the villain Jafar."],
+103:[1992,"Alan Menken",0,"The Disney soundtrack with A Whole New World, Friend Like Me and Prince Ali."],
 105:[2002,"",0,"A Disney collection of animated shorts retelling American folk tales and tall tales, from Johnny Appleseed to Paul Bunyan."],
 106:[1970,"Wolfgang Reitherman",78,"A Parisian cat and her three kittens are cast out by a scheming butler and find help from a streetwise alley cat."],
 107:[1942,"David Hand",70,"A young deer grows up in the forest with his friends Thumper and Flower, and learns the cost of becoming the next Prince of the forest."],
-109:[1991,"Gary Trousdale, Kirk Wise",84,"Belle trades her freedom for her father's, befriends the enchanted objects of a castle, and breaks the curse on the Beast."],
+109:[1991,"Alan Menken, Howard Ashman",0,"The Disney soundtrack with Be Our Guest, Belle, and the title song Beauty and the Beast."],
 111:[2008,"Chris Williams, Byron Howard",96,"A TV superdog who thinks his powers are real is stranded in New York and tries to find his way home."],
 112:[2003,"Aaron Blaise, Robert Walker",85,"A young Inuit hunter is turned into a bear as punishment and must learn a new life, with the help of a talkative cub."],
 114:[2005,"Mark Dindal",81,"After the sky seems to fall on him, a small chicken is a town laughing stock until an alien invasion proves him right."],
@@ -412,7 +427,7 @@ const S={
 127:[1994,"Roger Allers, Rob Minkoff",88,"A lion cub runs away after his father's death, then returns as an adult to take back the Pride Lands from his uncle Scar."],
 129:[1998,"Darrell Rooney, Rob LaDuca",81,"Simba's daughter Kiara falls in love with Kovu, who was raised in the outcast pride of Scar's followers."],
 130:[1948,"Clyde Geronimi, Wilfred Jackson, Hamilton Luske",75,"A musical package of seven segments, including Little Toot, Pecos Bill and Johnny Appleseed."],
-131:[1998,"Barry Cook, Tony Bancroft",88,"A young woman disguises herself as a man to take her father's place in the army, with a small dragon guardian."],
+131:[1998,"Jerry Goldsmith",0,"Songs by Matthew Wilder and David Zippel, including Reflection and I'll Make a Man Out of You."],
 132:[2004,"Darrell Rooney, Lynne Southerland",79,"Mulan and Shang escort three princesses to arranged marriages, while Mushu tries to keep the two of them apart."],
 133:[1953,"Clyde Geronimi, Wilfred Jackson, Hamilton Luske",77,"Peter Pan takes the Darling children to Never Land, where they face the pirate Captain Hook."],
 134:[1940,"Ben Sharpsteen, Hamilton Luske",88,"A wooden puppet who dreams of becoming a real boy sets out with Jiminy Cricket as his conscience."],
@@ -420,7 +435,7 @@ const S={
 136:[1959,"Clyde Geronimi",75,"A princess cursed by the witch Maleficent is hidden away by three good fairies until the spell must be broken."],
 138:[1937,"David Hand",83,"A young princess hides with seven dwarfs from her jealous stepmother, the Queen, and her poisoned apple."],
 140:[2003,"Tony Craig, Bobs Gannaway",65,"Lilo and Stitch hunt for Jumba's other experiments across Hawaii, and Stitch learns about belonging."],
-141:[1999,"Chris Buck, Kevin Lima",88,"An orphan raised by gorillas meets the first humans he has ever seen, including Jane, and has to choose between worlds."],
+141:[1999,"Phil Collins",0,"Phil Collins' songs for Disney's Tarzan, including You'll Be in My Heart."],
 143:[2000,"Mark Dindal",78,"A selfish emperor turned into a llama by his advisor Yzma must get home with the help of a peasant."],
 145:[1981,"Ted Berman, Richard Rich, Art Stevens",83,"A fox cub and a hound puppy become friends, until growing up and hunting season put them on opposite sides."],
 146:[1996,"Gary Trousdale, Kirk Wise",91,"Quasimodo, the bell-ringer of Notre Dame, defies the cruel judge Frollo with the help of the gypsy Esmeralda."],
@@ -431,6 +446,7 @@ const S={
 151:[2008,"Bradley Raymond",78,"The origin story of Tinker Bell, who discovers her talent as a tinker fairy in Pixie Hollow."],
 152:[2002,"Ron Clements, John Musker",95,"Treasure Island in space: a teenager and a cyborg cook search a galaxy for a legendary pirate hoard."],
 153:[2000,"Jun Falkenstein",77,"Tigger goes looking for his family, and his friends do their best to be Tiggers for him."],
+// ---- Slots 201-300 ----
 201:[1969,"Bill Melendez",85,"Charlie Brown wins his school spelling bee and heads to the national finals in New York City."],
 202:[1965,"Bill Melendez",25,"Charlie Brown looks for the real meaning of Christmas and picks out a scrawny little tree."],
 203:[1973,"Bill Melendez",25,"Peppermint Patty invites herself and friends to Thanksgiving dinner at Charlie Brown's house, and Snoopy and Woodstock take charge of the cooking."],
@@ -446,35 +462,52 @@ const S={
 216:[2009,"Wes Anderson",87,"A fox gives up thieving for a quiet life, then is tempted to raid three farmers' farms."],
 217:[2008,"John Stevenson, Mark Osborne",92,"A clumsy, kung-fu-obsessed panda is chosen as the Dragon Warrior and must defeat a snow leopard in kung fu."],
 218:[1996,"Joe Pytka",88,"Michael Jordan joins the Looney Tunes to beat a team of aliens in a basketball game."],
+220:[2014,"Phil Lord, Christopher Miller",100,"An ordinary Lego construction worker is mistaken for the chosen one who must stop Lord Business."],
 222:[2004,"Robert Zemeckis",100,"On Christmas Eve, a doubtful boy boards a magical train bound for the North Pole."],
 224:[0,"",0,"Classic cartoons of the cat-and-mouse chase between Tom and Jerry."],
 226:[2005,"Nick Park, Steve Box",85,"Inventors Wallace and Gromit protect a village from a giant rabbit raiding gardens before the big vegetable contest."],
 230:[2001,"Andrew Adamson, Vicky Jenson",90,"A grumpy ogre and his talking donkey set out to rescue a princess so he can have his swamp back."],
 231:[2004,"Andrew Adamson, Kelly Asbury, Conrad Vernon",93,"Shrek and Fiona visit her royal parents, and a fairy godmother plots against the match."],
 233:[2007,"Chris Miller, Raman Hui",93,"Shrek has to find an heir to the throne of Far Far Away while Prince Charming makes his bid for it."],
+// ---- Slots 301-350 ----
+301:[2012,"Mark Andrews, Brenda Chapman",93,"A Scottish princess defies tradition, and a spell she casts turns her mother into a bear."],
 302:[1998,"John Lasseter",95,"An inventive ant hires a troupe of circus bugs to protect his colony from a gang of grasshoppers."],
 304:[2000,"",0,"A Toy Story spin-off following Buzz Lightyear, Space Ranger, as he battles the Evil Emperor Zurg."],
 305:[2006,"John Lasseter",117,"A hotshot race car is stranded in a forgotten desert town on Route 66, and learns what matters."],
+306:[2011,"John Lasseter, Brad Lewis",106,"Lightning McQueen and Mater travel abroad for a World Grand Prix tangled up in spy intrigue."],
+307:[2017,"Brian Fee",109,"Lightning McQueen fights to prove he can still race against a new generation of high-tech cars."],
 308:[2008,"",0,"Short cartoons starring Mater, the tow truck, telling tall tales."],
 309:[2003,"Andrew Stanton",100,"A timid clownfish and a forgetful blue tang cross the ocean to bring home his lost son."],
+311:[2016,"Andrew Stanton, Angus MacLane",97,"Dory, the forgetful blue tang, sets out to find the parents she lost."],
+312:[2015,"Pete Docter",95,"Joy and Sadness get lost in the mind of eleven-year-old Riley during a difficult family move."],
+313:[2024,"Kelsey Mann",96,"Riley turns thirteen and a new set of emotions, including Anxiety, arrives in her head."],
 314:[2001,"Pete Docter",92,"Two monsters who power their city with kids' screams have their world turned upside-down when a little girl gets loose."],
+316:[2013,"Dan Scanlon",104,"Mike and Sulley meet as rivals at college before they become friends."],
 317:[2007,"",0,"A collection of Pixar's short films, starting with the little lamp of Luxo Jr."],
 318:[2007,"Brad Bird",111,"A rat who dreams of being a chef teams up with a clumsy kitchen worker in a Paris restaurant."],
 319:[2004,"Brad Bird",115,"A family of former superheroes is forced out of retirement to take on a new threat."],
+321:[2018,"Brad Bird",118,"Elastigirl leads a campaign to bring superheroes back while Mr. Incredible handles life at home."],
 322:[1995,"John Lasseter",81,"A cowboy doll's world is turned upside down when a new space-ranger toy arrives in his boy's room."],
 323:[1999,"John Lasseter, Lee Unkrich, Ash Brannon",92,"When Woody is stolen by a toy collector, Buzz and the gang set out to rescue him."],
 324:[2010,"Lee Unkrich",103,"As Andy heads off to college, the toys end up at a daycare and plot an escape."],
 325:[0,"",0,"Behind-the-scenes extras and supplemental features for the Toy Story films."],
 326:[2009,"Pete Docter, Bob Peterson",96,"An old widower ties thousands of balloons to his house and sets off to South America, with an unexpected stowaway."],
 327:[2008,"Andrew Stanton",98,"A lonely waste-collecting robot left on a deserted Earth falls for a probe robot and follows her into space."],
+// ---- Slots 351-400 ----
 351:[1999,"George Lucas",136,"Two Jedi helping a besieged planet meet a young slave boy on Tatooine named Anakin Skywalker."],
 353:[2002,"George Lucas",142,"Obi-Wan investigates an assassination plot while Anakin and Padmé fall in love and a war begins."],
 355:[2008,"Dave Filoni",98,"An animated adventure set between Episodes II and III, in which Anakin takes on a Padawan, Ahsoka Tano."],
 356:[2005,"George Lucas",140,"Anakin turns to the dark side, the Republic becomes an Empire, and the Jedi are hunted."],
+358:[2018,"Ron Howard",135,"A young Han Solo takes up smuggling, and meets Chewbacca and Lando Calrissian."],
+359:[2016,"Gareth Edwards",133,"A band of rebels sets out to steal the plans for the Death Star."],
 360:[1977,"George Lucas",121,"Luke Skywalker joins Obi-Wan Kenobi, Han Solo and Princess Leia to strike at the Empire's Death Star."],
 361:[1980,"Irvin Kershner",124,"The Empire strikes back at the Rebel base, while Luke trains with Yoda and Han and Leia are pursued across the galaxy."],
 362:[1983,"Richard Marquand",131,"The Rebels launch a final attack on the second Death Star while Luke confronts Darth Vader and the Emperor."],
+363:[2015,"J.J. Abrams",138,"Thirty years after Return of the Jedi, a scavenger, a stormtrooper and a pilot join the fight against the First Order."],
+364:[2017,"Rian Johnson",152,"Rey seeks Luke Skywalker's help while the Resistance is hunted across the galaxy."],
+365:[2019,"J.J. Abrams",142,"The Resistance faces the First Order and the returned Emperor Palpatine in a final battle."],
 368:[0,"",0,"Behind-the-scenes extras and documentaries from the Star Wars films."],
+370:[2008,"",0,"The first season of the animated series set during the Clone Wars, following Anakin, Obi-Wan and Ahsoka."],
 };
 const dp=$('dp'),occ=new Set();
 D.forEach(d=>{for(let i=d[1];i<=d[2];i++)occ.add(i)});
@@ -483,7 +516,7 @@ const clean=v=>v.replace(/<ref[\s\S]*?(<\/ref>|\/>)/g,'').replace(/\n\s*\*/g,', 
 const fld=(w,k)=>{const m=new RegExp('\\|\\s*'+k+'\\s*=\\s*([\\s\\S]*?)(?=\\n\\s*\\||\\n\\}\\})','i').exec(w);return m?m[1]:''};
 const mins=v=>{const h=/h=(\d+)/.exec(v),m=/m=(\d+)/.exec(v);if(h||m)return(h?+h[1]*60:0)+(m?+m[1]:0);const x=/(\d+)\s*min/i.exec(v);return x?+x[1]:0};
 async function lookup(d){
- const k='mv3:'+d[1];try{const c=JSON.parse(localStorage.getItem(k));if(c)return c}catch(e){}
+ const k='mv2:'+d[1];try{const c=JSON.parse(localStorage.getItem(k));if(c)return c}catch(e){}
  const A='https://en.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&';
  const j=await(await fetch(A+'action=query&generator=search&gsrlimit=1&gsrnamespace=0&prop=extracts|description&exintro=1&explaintext=1&exsentences=3&exlimit=1&gsrsearch='+encodeURIComponent(d[0].replace(/ - /g,' ')+' '+hint[d[4]]))).json();
  const p=j.query&&j.query.pages&&j.query.pages[0];if(!p)return{};
